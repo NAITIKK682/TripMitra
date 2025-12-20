@@ -2,8 +2,15 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    domains: ['localhost'],
-  },
+  remotePatterns: [
+    {
+      protocol: 'https',
+      hostname: 'example.com',
+    },
+  ],
+  qualities: [75, 100],
+}
+
 };
 
 module.exports = nextConfig;
