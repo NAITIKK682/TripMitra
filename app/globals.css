@@ -2,12 +2,104 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  font-family: 'Inter', sans-serif;
-  @apply bg-gray-50 text-gray-800;
+@layer base {
+  :root {
+    --brand-500: #0e7eeb;
+    --brand-600: #0261ca;
+    --surface-50: #F8FAFC;
+    --surface-100: #F1F5F9;
+  }
+
+  * {
+    border-color: theme('colors.gray.200');
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--surface-50);
+    @apply text-slate-900 selection:bg-blue-100 selection:text-blue-700;
+  }
+
+  /* Fallback if font-display isn't loaded yet */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight text-slate-900;
+    font-family: var(--font-poppins), ui-sans-serif, system-ui;
+  }
 }
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
+@layer components {
+  .container-tight {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center px-8 py-3.5 
+           text-white font-semibold rounded-xl 
+           transition-all duration-300 ease-out
+           hover:shadow-lg hover:-translate-y-0.5
+           active:scale-95 active:translate-y-0
+           disabled:opacity-50 disabled:pointer-events-none;
+    background-color: var(--brand-500);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-8 py-3.5 
+           bg-white text-slate-900 font-semibold rounded-xl border border-slate-200
+           transition-all duration-300 ease-out
+           hover:bg-slate-50 hover:border-slate-300 hover:shadow-sm
+           active:scale-95;
+  }
+
+  .glass-panel {
+    @apply bg-white/70 backdrop-blur-md border border-white/20;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-blue-400;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl lg:text-5xl mb-4 text-slate-900;
+    font-family: var(--font-poppins), sans-serif;
+  }
+
+  .section-subtitle {
+    @apply text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-100);
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full border-4 border-solid hover:bg-slate-400;
+  border-color: var(--surface-100);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
